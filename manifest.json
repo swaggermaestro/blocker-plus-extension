@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Productivity Blocker",
+  "version": "1.0",
+  "description": "Blocks distracting sites during work hours and shows your Obsidian todo list instead.",
+  "permissions": [
+    "declarativeNetRequest",
+    "alarms",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.facebook.com/*",
+        "*://*.gsmarena.com/*"
+      ],
+      "js": ["youtube_block.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "host_permissions": [
+    "*://*.reddit.com/*",
+    "*://*.youtube.com/*",
+    "*://*.linkedin.com/*",
+    "*://*.strava.com/*",
+    "*://*.instagram.com/*",
+    "*://*.facebook.com/*",
+    "*://*.gsmarena.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "blocked.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

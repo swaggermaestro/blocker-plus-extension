@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 220px;
+      padding: 12px;
+      text-align: center;
+    }
+    #status {
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .active   { color: #d93025; }
+    .inactive { color: #1a73e8; }
+    h2 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+    .info {
+      font-size: 11px;
+      color: #5f6368;
+      background: #f8f9fa;
+      padding: 8px;
+      border-radius: 4px;
+      text-align: left;
+    }
+    .site-list {
+      margin: 4px 0;
+      padding-left: 15px;
+    }
+
+    /* ── Todo file section ── */
+    .divider {
+      border: none;
+      border-top: 1px solid #e8eaed;
+      margin: 12px 0;
+    }
+    .todo-section { text-align: left; }
+    .todo-section label {
+      font-size: 11px;
+      font-weight: bold;
+      color: #202124;
+      display: block;
+      margin-bottom: 6px;
+    }
+    #file-name {
+      font-size: 11px;
+      color: #5f6368;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+    #set-file-btn {
+      width: 100%;
+      padding: 6px 0;
+      font-size: 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background: #f1f3f4;
+      color: #202124;
+      cursor: pointer;
+    }
+    #set-file-btn:hover { background: #e2e5e9; }
+  </style>
+</head>
+<body>
+  <h2>Productivity Blocker</h2>
+  <div id="status">Checking status...</div>
+
+  <div class="info">
+    <strong>Always Blocked:</strong>
+    <ul class="site-list">
+      <li>Reddit</li>
+    </ul>
+    <strong>Scheduled (Mon-Fri, 07-17):</strong>
+    <ul class="site-list">
+      <li>YouTube</li>
+      <li>LinkedIn</li>
+      <li>Strava</li>
+      <li>Instagram</li>
+      <li>Facebook</li>
+      <li>GSMArena</li>
+    </ul>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="todo-section">
+    <label>📋 Todo File (Obsidian)</label>
+    <div id="file-name">No file set</div>
+    <button id="set-file-btn">Set Todo File…</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
